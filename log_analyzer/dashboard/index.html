@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Server Log Analyzer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="page-header">
+    <div>
+      <h1>Server Log Analyzer</h1>
+      <p class="meta" id="meta">Loading summary…</p>
+    </div>
+    <button id="refresh" type="button" hidden>Refresh</button>
+  </header>
+
+  <main>
+    <p class="notice" id="error" role="alert" hidden></p>
+
+    <section class="stats" id="stats" aria-label="Summary"></section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2 id="timeline-title">Requests per hour</h2>
+        <div class="legend" aria-hidden="true">
+          <span><i class="key key-ok"></i>2xx / 3xx</span>
+          <span><i class="key key-err"></i>4xx / 5xx</span>
+        </div>
+      </div>
+      <div id="timeline" class="timeline"></div>
+    </section>
+
+    <div class="grid">
+      <section class="panel">
+        <h2>Top endpoints</h2>
+        <div id="top-endpoints"></div>
+      </section>
+      <section class="panel">
+        <h2>Top IP addresses</h2>
+        <div id="top-ips"></div>
+      </section>
+      <section class="panel">
+        <h2>Endpoints with errors</h2>
+        <div id="error-endpoints"></div>
+      </section>
+      <section class="panel">
+        <h2>Slowest endpoints <span class="hint">by p95</span></h2>
+        <div id="slowest-endpoints"></div>
+      </section>
+      <section class="panel">
+        <h2>Status codes</h2>
+        <div id="status-codes"></div>
+      </section>
+      <section class="panel">
+        <h2>HTTP methods</h2>
+        <div id="methods"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer id="footer"></footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
