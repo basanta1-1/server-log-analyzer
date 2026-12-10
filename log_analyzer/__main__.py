@@ -1,9 +1,4 @@
-"""Command-line interface.
-
-    python3 -m log_analyzer analyze sample_access.log
-    python3 -m log_analyzer report  sample_access.log -o output/report.html
-    python3 -m log_analyzer serve   sample_access.log --open
-"""
+# command-line interface
 from __future__ import annotations
 
 import argparse

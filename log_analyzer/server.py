@@ -1,8 +1,4 @@
-"""A tiny local web server: serves the dashboard and a JSON summary endpoint.
-
-Uses only the standard library (http.server). The log file is re-read on every
-request to /api/summary, so pressing "Refresh" in the dashboard picks up new lines.
-"""
+# a tiny local web server: serves the dashboard and a JSON summary endpoint
 from __future__ import annotations
 
 import json

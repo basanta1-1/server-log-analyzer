@@ -1,4 +1,4 @@
-"""server-log-analyzer: summarize web server access logs and view them in a dashboard."""
+# server-log-analyzer: summarize web server access logs and view them in a dashboard
 from .analyzer import analyze_file, summarize
 from .parser import LogEntry, ParseResult, parse_file, parse_line, parse_lines
 

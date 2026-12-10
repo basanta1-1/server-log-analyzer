@@ -1,18 +1,11 @@
 "use strict";
 
-/*
- * Renders the dashboard from a summary object.
- * - In a generated report, the data is embedded as window.__LOG_SUMMARY__.
- * - When served by `python3 -m log_analyzer serve`, it is fetched from /api/summary.
- *
- * All text from the log (paths, IPs) is inserted with textContent, never innerHTML,
- * because log lines are untrusted input.
- */
+// renders the dashboard from a summary object
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 const numberFormat = new Intl.NumberFormat("en-US");
 
-/* ---------- helpers ---------- */
+// helpers
 
 function el(tag, options = {}, children = []) {
   const node = document.createElement(tag);
@@ -24,11 +17,11 @@ function el(tag, options = {}, children = []) {
 }
 
 function formatNumber(value) {
-  return value === null || value === undefined ? "—" : numberFormat.format(value);
+  return value === null || value === undefined ? "-" : numberFormat.format(value);
 }
 
 function formatMs(ms) {
-  if (ms === null || ms === undefined) return "—";
+  if (ms === null || ms === undefined) return "-";
   if (ms >= 1000) return `${(ms / 1000).toFixed(2)} s`;
   return `${Math.round(ms)} ms`;
 }
@@ -38,16 +31,12 @@ function formatPercent(fraction) {
 }
 
 function formatDate(iso) {
-  if (!iso) return "—";
+  if (!iso) return "-";
   // Show the log's own local time (as written in the file), not the viewer's timezone.
   return iso.replace("T", " ").slice(0, 16);
 }
 
-/**
- * Build a table.
- * columns: [{ label, value: row => any, numeric?, className?: row => string, share?: true }]
- * A "share" column draws a bar proportional to row.requests vs. the largest row.
- */
+// build a table
 function buildTable(columns, rows, emptyMessage = "Nothing to show.") {
   if (!rows.length) return el("p", { className: "empty", text: emptyMessage });
 
@@ -76,7 +65,7 @@ function mount(id, node) {
   document.getElementById(id).replaceChildren(node);
 }
 
-/* ---------- sections ---------- */
+// sections
 
 function renderHeader(summary) {
   const { time_range: range, totals, source } = summary;
@@ -171,7 +160,7 @@ function renderTimeline(summary) {
     const group = document.createElementNS(SVG_NS, "g");
     const title = document.createElementNS(SVG_NS, "title");
     title.textContent =
-      `${point.label} — ${formatNumber(point.requests)} requests, ${formatNumber(point.errors)} errors`;
+      `${point.label} - ${formatNumber(point.requests)} requests, ${formatNumber(point.errors)} errors`;
     group.append(title);
 
     const okHeight = ((point.requests - point.errors) / peak) * height;
@@ -274,7 +263,7 @@ function renderTables(summary) {
   ], methodRows));
 }
 
-/* ---------- data loading ---------- */
+// data loading
 
 async function loadSummary() {
   if (window.__LOG_SUMMARY__) return window.__LOG_SUMMARY__;

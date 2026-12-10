@@ -1,4 +1,4 @@
-"""Turn parsed log entries into a summary dictionary (JSON-friendly)."""
+# turn parsed log entries into a summary dictionary (JSON-friendly)
 from __future__ import annotations
 
 import math
@@ -20,7 +20,7 @@ MIN_SAMPLES_FOR_LATENCY = 5
 
 
 def percentile(values: Sequence[float], pct: float) -> Optional[float]:
-    """Linear-interpolated percentile (same method as numpy's default)."""
+    # linear-interpolated percentile (same method as numpy's default)
     if not values:
         return None
     ordered = sorted(values)
@@ -37,7 +37,7 @@ def _ms(seconds: Optional[float]) -> Optional[float]:
 
 
 def _timeline(entries: List[LogEntry]) -> dict:
-    """Request and error counts per hour (or per day for long logs), gaps filled."""
+    # request and error counts per hour (or per day for long logs), gaps filled
     if not entries:
         return {"bucket": "hour", "points": []}
 
@@ -77,7 +77,7 @@ def _timeline(entries: List[LogEntry]) -> dict:
 
 
 def summarize(result: ParseResult, source: str = "", top_n: int = 10) -> dict:
-    """Build the full summary used by both the terminal output and the dashboard."""
+    # build the full summary used by both the terminal output and the dashboard
     entries = result.entries
     total = len(entries)
 
@@ -199,5 +199,5 @@ def summarize(result: ParseResult, source: str = "", top_n: int = 10) -> dict:
 
 
 def analyze_file(path: Union[str, Path], top_n: int = 10) -> dict:
-    """Parse a log file and summarize it in one call."""
+    # parse a log file and summarize it in one call
     return summarize(parse_file(path), source=Path(path).name, top_n=top_n)

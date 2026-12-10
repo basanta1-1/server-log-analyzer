@@ -1,4 +1,4 @@
-"""Render a summary as plain text (terminal) or as a self-contained HTML file."""
+# render a summary as plain text (terminal) or as a self-contained HTML file
 from __future__ import annotations
 
 import json
@@ -18,7 +18,7 @@ def _fmt_ms(value: Optional[float]) -> str:
 
 
 def _table(headers: Sequence[str], rows: List[Sequence[object]]) -> str:
-    """Simple fixed-width table: first column left-aligned, the rest right-aligned."""
+    # simple fixed-width table: first column left-aligned, the rest right-aligned
     cells = [list(map(str, headers))] + [[str(c) for c in row] for row in rows]
     widths = [max(len(row[i]) for row in cells) for i in range(len(headers))]
 
@@ -82,7 +82,7 @@ def render_text(summary: dict) -> str:
 
 
 def render_html(summary: dict) -> str:
-    """Build one HTML file with the CSS, JS and data inlined (opens without a server)."""
+    # build one HTML file with the CSS, JS and data inlined (opens without a server)
     html = (DASHBOARD_DIR / "index.html").read_text(encoding="utf-8")
     css = (DASHBOARD_DIR / "styles.css").read_text(encoding="utf-8")
     js = (DASHBOARD_DIR / "app.js").read_text(encoding="utf-8")

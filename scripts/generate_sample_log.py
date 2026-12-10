@@ -1,20 +1,4 @@
-"""Generate sample_access.log: one realistic day of traffic for a small web shop.
-
-The output is deterministic (fixed random seed), so the committed sample file can
-always be recreated with:
-
-    python3 scripts/generate_sample_log.py
-
-What's inside, so the dashboard has something to find:
-  - normal browsing with a daytime peak and quiet nights
-  - static assets served as 200 or 304 (cached)
-  - a health-check monitor hitting /health every 5 minutes
-  - a vulnerability scanner probing /wp-login.php, /.env, etc. (404s)
-  - failed logins (401) and a few missing product pages (404)
-  - a checkout outage 14:00-14:40 with 500/502/503 errors and slow responses
-  - a few malformed lines the parser should skip
-All IP addresses are from reserved documentation ranges (RFC 5737) or private ranges.
-"""
+# generate sample_access.log: one realistic day of traffic for a small web shop
 from __future__ import annotations
 
 import argparse
@@ -50,7 +34,7 @@ OUTAGE_END = DAY.replace(hour=14, minute=40)
 
 
 def build_visitors(rng: random.Random) -> list:
-    """Visitor IPs with uneven activity, so a few IPs dominate like real traffic."""
+    # visitor IPs with uneven activity, so a few IPs dominate like real traffic
     ips = [f"203.0.113.{n}" for n in rng.sample(range(2, 250), 28)]
     ips += [f"192.0.2.{n}" for n in rng.sample(range(2, 250), 14)]
     weights = [rng.paretovariate(2.0) for _ in ips]
@@ -58,7 +42,7 @@ def build_visitors(rng: random.Random) -> list:
 
 
 def pick_request(rng: random.Random, when: datetime):
-    """Return (method, path, status, bytes, seconds) for one visitor request."""
+    # return (method, path, status, bytes, seconds) for one visitor request
     roll = rng.random()
     in_outage = OUTAGE_START <= when < OUTAGE_END
 

@@ -1,13 +1,4 @@
-"""Parse Apache/Nginx "combined" access log lines into structured entries.
-
-Expected line format (Nginx/Apache combined format, plus an optional
-response time in seconds at the end, e.g. Nginx's $request_time):
-
-    203.0.113.7 - - [07/Dec/2026:14:03:11 +0900] "GET /api/products?page=2 HTTP/1.1" 200 1532 "-" "Mozilla/5.0" 0.084
-
-The referrer/user-agent pair and the response time are optional, so plain
-"common log format" lines are accepted too.
-"""
+# parse Apache/Nginx "combined" access log lines into structured entries
 from __future__ import annotations
 
 import re
@@ -30,7 +21,7 @@ TIME_FORMAT = "%d/%b/%Y:%H:%M:%S %z"
 
 @dataclass(frozen=True)
 class LogEntry:
-    """One parsed request from the access log."""
+    # one parsed request from the access log
 
     ip: str
     timestamp: datetime
@@ -45,18 +36,18 @@ class LogEntry:
 
     @property
     def endpoint(self) -> str:
-        """The path without its query string: /products?page=2 -> /products."""
+        # the path without its query string: /products?page=2 -> /products
         return self.path.split("?", 1)[0]
 
     @property
     def status_class(self) -> str:
-        """Status family such as '2xx' or '5xx'."""
+        # status family such as '2xx' or '5xx'
         return f"{self.status // 100}xx"
 
 
 @dataclass
 class ParseResult:
-    """Everything parse_lines() found in a log."""
+    # everything parse_lines() found in a log
 
     entries: List[LogEntry]
     total_lines: int  # non-empty lines read
@@ -64,7 +55,7 @@ class ParseResult:
 
 
 def parse_line(line: str) -> Optional[LogEntry]:
-    """Parse one log line. Returns None if the line is not a valid entry."""
+    # parse one log line
     match = LOG_PATTERN.match(line.strip())
     if match is None:
         return None
@@ -91,7 +82,7 @@ def parse_line(line: str) -> Optional[LogEntry]:
 
 
 def parse_lines(lines: Iterable[str]) -> ParseResult:
-    """Parse many lines, keeping track of the ones that could not be read."""
+    # parse many lines, keeping track of the ones that could not be read
     entries: List[LogEntry] = []
     malformed: List[int] = []
     total = 0
@@ -110,6 +101,6 @@ def parse_lines(lines: Iterable[str]) -> ParseResult:
 
 
 def parse_file(path: Union[str, Path]) -> ParseResult:
-    """Parse a log file from disk."""
+    # parse a log file from disk
     with open(path, encoding="utf-8", errors="replace") as handle:
         return parse_lines(handle)
